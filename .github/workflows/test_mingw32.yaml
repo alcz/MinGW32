@@ -130,7 +130,6 @@ jobs:
           git clone --depth 1 https://github.com/joncampbell123/dosbox-x.git dosbox-x
 
       - name: Build DOSBox-X on MinGW32
-        if: false
         working-directory: dosbox-x
         run: |
           export MINGW_PREFIX=/mingw32
