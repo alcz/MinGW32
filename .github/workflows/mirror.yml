@@ -4,25 +4,39 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  
+  contents: write   # needed to create releases and tags
+
 jobs:
   mirror-job:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         tag:
           - mingw32-2026.10.07
           - mingw64-2026.10.07
           - mingw32-2026.10.31
           - mingw64-2026.10.31
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0   # full history so branch switching/pushing works
+      - name: Download from source release
+        run: |
+          gh release download "${{ matrix.tag }}" \
+            --repo maron2000/MinGW32 \
+            --pattern '*.tar.xz' \
+            --dir assets
+          ls -l assets
+
+      - name: Create release in this repo
+        run: |
+          if gh release view "${{ matrix.tag }}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists, skipping"
+          else
+            gh release create "${{ matrix.tag }}" assets/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --target main \
+              --title "${{ matrix.tag }}" \
+              --notes "Mirror of https://github.com/maron2000/MinGW32/releases/tag/${{ matrix.tag }}"
+          fi
           
-      - uses: kanzihuang/mirror-release-action@v1.0.1
-        with:
-          repository: maron2000/MinGW32
-          tag: ${{ matrix.tag }}
-          patterns: "*.tar.xz"
