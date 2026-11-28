@@ -8,6 +8,20 @@ jobs:
       - uses: mirror-release-action@v1.0.1
         with:
           repository: maron2000/MinGW32
-          tag: mingw32-2026.10.07 mingw64-2026.10.07 mingw32-2026.10.31 mingw64-2026.10.31
+          tag: mingw32-2026.10.07
           patterns: *.tar.xz
-          
+      - uses: mirror-release-action@v1.0.1
+        with:
+          repository: maron2000/MinGW32
+          tag: mingw64-2026.10.07
+          patterns: *.tar.xz
+      - uses: mirror-release-action@v1.0.1
+        with:
+          repository: maron2000/MinGW32
+          tag: mingw32-2026.10.31
+          patterns: *.tar.xz
+      - uses: mirror-release-action@v1.0.1
+        with:
+          repository: maron2000/MinGW32
+          tag: mingw64-2026.10.31
+          patterns: *.tar.xz
