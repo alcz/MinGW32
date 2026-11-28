@@ -17,6 +17,10 @@ jobs:
           - mingw32-2026.10.31
           - mingw64-2026.10.31
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history so branch switching/pushing works
+          
       - uses: kanzihuang/mirror-release-action@v1.0.1
         with:
           repository: maron2000/MinGW32
